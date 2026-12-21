@@ -1,0 +1,130 @@
+/* Next Org Lab：startup-slides の決まりをサイトに流用
+   紺 #153262（ブランド）／強調 #E56334（1画面1か所）／文字 #1E2B45・#4A5A78・#66738C
+   淡い面 #F2F4F8（カード）・#EEF1F6（ヒーロー）・#DCE2EC（やや濃い面）／線 #E3E7EE／装飾 #B9C4D6・#DCE2EC
+   書体 Montserrat＋Noto Sans JP。太さは500と700（数字と英語ラベルは600も可）。枠線・影・グラデーションなし、角丸16 */
+:root{--brand:#153262;--accent:#E56334;--ink:#1E2B45;--sub:#4A5A78;--muted:#66738C;--label:#5B6F95;--card:#F2F4F8;--hero:#EEF1F6;--soft:#DCE2EC;--line:#E3E7EE;--deco:#B9C4D6}
+*{box-sizing:border-box;min-width:0}
+html{font-size:17px}
+body{margin:0;font-family:Montserrat,"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-weight:500;color:var(--ink);background:#fff;line-height:1.9;overflow-x:clip}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+.narrow{max-width:760px}
+
+/* ヘッダー */
+header.site{background:#fff;border-bottom:2px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:Montserrat,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.06em;color:var(--brand);text-decoration:none}
+nav{display:flex;gap:32px}
+nav a{color:var(--sub);text-decoration:none;font-size:.88rem;font-weight:700;letter-spacing:.04em}
+nav a:hover{color:var(--brand)}
+
+/* ヒーロー（淡い面＋右下の円の装飾。ロゴは使わない） */
+.hero{position:relative;overflow:hidden;background:var(--hero);padding:96px 0 104px}
+.hero .deco{position:absolute;right:-120px;bottom:-200px;width:620px;height:620px;pointer-events:none}
+.hero .dots{position:absolute;right:64px;top:40px;width:168px;height:84px;pointer-events:none}
+.hero .wrap{position:relative}
+.accent-bar{width:56px;height:5px;background:var(--accent)}
+.hero-label{margin:28px 0 0;font-size:.82rem;font-weight:700;letter-spacing:.18em;color:var(--label)}
+.hero h1{margin:20px 0 0;font-size:clamp(2rem,4.6vw,3.1rem);font-weight:700;line-height:1.4;letter-spacing:.04em;color:var(--ink)}
+.hero p{margin:24px 0 0;max-width:36em;font-size:1.05rem;line-height:1.9;color:var(--sub)}
+
+/* セクションの見出し：英語ラベル＋結論の一文 */
+main{padding:88px 0 96px}
+.sec{margin-bottom:96px}
+.sec:last-child{margin-bottom:0}
+.eb-row{display:flex;align-items:center;gap:14px}
+.eb-line{width:40px;height:2px;background:var(--brand);flex:none}
+.eyebrow{margin:0;font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.16em;color:var(--brand)}
+.sec-title{margin:16px 0 40px;font-size:clamp(1.45rem,2.8vw,1.9rem);font-weight:700;line-height:1.5;letter-spacing:.03em}
+
+/* 記事の一覧（番号付きの行、2pxの区切り線） */
+.rows{border-top:2px solid var(--line)}
+.row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:24px;padding:32px 0;border-bottom:2px solid var(--line);text-decoration:none;color:inherit}
+.rows .row:last-child{border-bottom:none}
+.row-no{font-family:Montserrat,sans-serif;font-size:2.1rem;font-weight:700;line-height:1;color:var(--brand)}
+.row-date{margin:0;font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.row-t{margin:8px 0 0;font-size:1.25rem;font-weight:700;line-height:1.55;color:var(--ink)}
+.row-p{margin:8px 0 0;font-size:.95rem;line-height:1.8;color:var(--sub)}
+a.row:hover .row-t{color:var(--brand)}
+.empty{margin:0;padding:32px 0;color:var(--muted)}
+
+/* 3つの決めごと（上罫線のコラム） */
+.cl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.cl{border-top:5px solid var(--brand);padding-top:28px}
+.cl-label{margin:0;font-family:Montserrat,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--brand)}
+.cl-t{margin:14px 0 0;font-size:1.2rem;font-weight:700;line-height:1.6}
+.cl-p{margin:12px 0 0;font-size:.92rem;line-height:1.85;color:var(--sub)}
+
+/* 書いている人（淡い面のカード） */
+.profile{display:flex;gap:32px;align-items:center;background:var(--card);border-radius:16px;padding:40px 44px}
+.avatar{flex:none;width:88px;height:88px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:.06em;color:var(--brand)}
+.profile-label{margin:0;font-family:Montserrat,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--brand)}
+.profile h3{margin:8px 0 0;font-size:1.3rem;font-weight:700;line-height:1.4}
+.profile p.role{margin:6px 0 0;font-size:.92rem;font-weight:700;color:var(--sub)}
+.profile p.bio{margin:12px 0 0;font-size:.92rem;line-height:1.85;color:var(--sub)}
+
+/* 記事ページ */
+.art-head{background:var(--hero);padding:72px 0 64px}
+.art-head h1{margin:20px 0 0;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;line-height:1.5;letter-spacing:.03em}
+.art-meta{margin:20px 0 0;font-family:Montserrat,"Noto Sans JP",sans-serif;font-size:.85rem;font-weight:600;color:var(--muted)}
+article{font-size:1.02rem}
+article h2{margin:64px 0 16px;padding-top:28px;border-top:2px solid var(--line);font-size:1.35rem;font-weight:700;line-height:1.55;letter-spacing:.02em}
+article h2:first-child{margin-top:0;padding-top:0;border-top:none}
+article h3{margin:36px 0 8px;font-size:1.1rem;font-weight:700}
+article p{margin:0 0 1.2em}
+article strong{color:var(--ink)}
+article ul,article ol{padding-left:1.3em}
+article li{margin:.35em 0}
+article blockquote{margin:24px 0;padding:20px 28px;background:var(--card);border-radius:16px;color:var(--sub)}
+article table{border-collapse:collapse;width:100%;font-size:.9rem;margin:24px 0}
+article th,article td{border-top:2px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+article th{color:var(--muted)}
+.note{margin-top:56px;background:var(--card);border-radius:16px;padding:28px 32px;font-size:.88rem;line-height:1.85;color:var(--sub)}
+.note b{display:block;margin-bottom:6px;font-family:Montserrat,sans-serif;font-size:.75rem;letter-spacing:.14em;color:var(--brand)}
+.back{display:inline-block;margin-top:40px;font-size:.9rem;font-weight:700;text-decoration:none}
+
+/* フッター */
+footer.site{border-top:2px solid var(--line);padding:32px 0 40px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+footer.site .brand{font-size:.9rem}
+
+@media(max-width:720px){
+  html{font-size:16px}
+  .wrap{padding:0 20px}
+  nav{gap:20px}
+  .hero{padding:64px 0 72px}
+  .hero .deco{width:420px;height:420px;right:-180px;bottom:-180px}
+  .hero .dots{display:none}
+  main{padding:64px 0 72px}
+  .sec{margin-bottom:72px}
+  .row{grid-template-columns:56px minmax(0,1fr);gap:16px;padding:24px 0}
+  .row-no{font-size:1.6rem}
+  .cl-row{grid-template-columns:minmax(0,1fr);gap:32px}
+  .profile{flex-direction:column;align-items:flex-start;padding:32px 28px;gap:20px}
+}
+
+/* 記事冒頭の要約 */
+.summary{background:#F2F4F8;border-left:4px solid #153262;border-radius:16px;padding:22px 26px;margin:0 0 36px}
+.summary .sum-label{font-family:Montserrat,"Noto Sans JP",sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;color:#153262;margin:0 0 8px}
+.summary .sum-about{font-weight:700;color:#153262;line-height:1.8;margin:0 0 10px}
+.summary ul{margin:0;padding-left:1.2em}
+.summary li{line-height:1.8;margin:4px 0}
+.summary .sum-link{display:inline-block;margin-top:12px;font-weight:700;color:#153262;text-decoration:none;border-bottom:2px solid #DCE2EC}
+.summary .sum-link:hover{border-color:#153262}
+/* パンくず */
+.crumbs{font-size:13px;color:#5B6B85;margin:0 0 14px}
+.crumbs a{color:#5B6B85;text-decoration:none}
+.crumbs a:hover{color:#153262}
+/* 下書きの印（確認用の試作だけに出る） */
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px;vertical-align:middle}
+.tag-draft{background:#EEF1F6;color:#5B6B85;border:1px solid #DCE2EC}
+/* 記事の中の区切り */
+.sec-in{margin:56px 0 8px}
+/* 研究のカード */
+.studies{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.study{display:block;background:#EEF1F6;border-radius:16px;padding:28px 28px 24px;text-decoration:none;color:#153262;border:2px solid transparent}
+.study:hover{border-color:#153262}
+.study-no{font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;letter-spacing:.12em;color:#5B6B85;margin:0 0 10px}
+.study-t{font-size:22px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.study-p{font-size:15px;line-height:1.8;margin:0 0 16px;color:#2A3B5C}
+.study-meta{font-size:13px;font-weight:700;margin:0;color:#153262}
