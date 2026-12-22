@@ -4,18 +4,18 @@
    書体 Montserrat＋Noto Sans JP。太さは500と700（数字と英語ラベルは600も可）。枠線・影・グラデーションなし、角丸16 */
 :root{--brand:#153262;--accent:#E56334;--ink:#1E2B45;--sub:#4A5A78;--muted:#66738C;--label:#5B6F95;--card:#F2F4F8;--hero:#EEF1F6;--soft:#DCE2EC;--line:#E3E7EE;--deco:#B9C4D6}
 *{box-sizing:border-box;min-width:0}
-html{font-size:17px}
+html{font-size:17px;scroll-padding-top:96px}
 body{margin:0;font-family:Montserrat,"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-weight:500;color:var(--ink);background:#fff;line-height:1.9;overflow-x:clip}
 a{color:var(--brand)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
 .narrow{max-width:760px}
 
-/* ヘッダー */
-header.site{background:#fff;border-bottom:2px solid var(--line)}
+/* ヘッダー（スクロールしても上に残す。リンク先の見出しが隠れないよう html の scroll-padding-top をヘッダーの高さより少し大きく） */
+header.site{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{font-family:Montserrat,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.06em;color:var(--brand);text-decoration:none}
+.brand{font-family:Montserrat,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.06em;color:var(--brand);text-decoration:none;white-space:nowrap}
 nav{display:flex;gap:32px}
-nav a{color:var(--sub);text-decoration:none;font-size:.88rem;font-weight:700;letter-spacing:.04em}
+nav a{color:var(--sub);text-decoration:none;font-size:.88rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 nav a:hover{color:var(--brand)}
 
 /* ヒーロー（淡い面＋右下の円の装飾。ロゴは使わない） */
@@ -97,9 +97,14 @@ footer.site li a:hover{text-decoration:underline}
 .f-bottom{position:relative;margin-top:48px;padding-top:20px;border-top:1px solid #2C4A80;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.78rem;color:#94A8CC}
 
 @media(max-width:720px){
-  html{font-size:16px}
+  html{font-size:16px;scroll-padding-top:100px}
   .wrap{padding:0 20px}
-  nav{gap:20px}
+  /* スマホ：1段目にラボ名、2段目にメニュー。入りきらない幅では横にずらして見る */
+  header.site .wrap{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:auto;padding-top:10px;padding-bottom:8px}
+  .brand{font-size:1rem;line-height:1.6}
+  nav{gap:20px;width:100%;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{font-size:.82rem;line-height:2}
   .hero{padding:64px 0 72px}
   .hero .deco{width:140px;height:144px;right:8px;bottom:16px}
   .hero .dots{display:none}
