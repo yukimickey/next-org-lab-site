@@ -1,0 +1,39 @@
+/* 組織論の基礎編（/basics/）と、ヘッダー右端の控えめな入口 */
+nav a.nav-sub{margin-left:4px;padding-left:28px;border-left:2px solid var(--line);font-size:.78rem;font-weight:500;color:var(--muted)}
+nav a.nav-sub:hover{color:var(--brand)}
+.bs-lead{margin:0 0 32px;font-size:1.02rem;color:var(--sub)}
+nav.bs-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;overflow:visible}
+nav.bs-jump a{padding:6px 18px;border-radius:999px;background:var(--hero);color:var(--brand);font-size:.88rem;line-height:1.7}
+nav.bs-jump a:hover{background:var(--soft)}
+.bs-legend{list-style:none;margin:0 0 56px;padding:20px 24px;background:var(--card);border-radius:16px;font-size:.82rem;line-height:1.8;color:var(--sub)}
+.bs-legend li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline;margin:6px 0}
+.ev{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.7rem;font-weight:700;line-height:1.8;text-align:center;white-space:nowrap}
+.ev-3{background:var(--brand);color:#fff}
+.ev-2{background:var(--soft);color:var(--brand)}
+.ev-1{background:#fff;color:var(--sub);box-shadow:inset 0 0 0 2px var(--deco)}
+.shelf{margin:0 0 64px}
+.shelf-h{display:flex;align-items:center;gap:18px;border-top:5px solid var(--brand);padding:18px 0 4px}
+.shelf-h b{font-family:Montserrat,sans-serif;font-size:1.8rem;line-height:1;color:var(--brand)}
+.shelf-h div{flex:1}
+.shelf-h h2{margin:0;font-size:1.35rem;font-weight:700;line-height:1.5}
+.shelf-h p{margin:0;font-size:.82rem;line-height:1.6;color:var(--muted)}
+.shelf-h span{font-size:.82rem;font-weight:700;color:var(--muted)}
+.bs-cat{margin:24px 0 10px;font-size:.92rem;font-weight:700;color:var(--label)}
+.bs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bs{display:block;background:var(--card);border-radius:16px;padding:18px 22px;text-decoration:none;color:inherit}
+.bs:hover{background:var(--hero)}
+.bs-k{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin:0;font-size:.8rem;font-weight:700;line-height:1.7;color:var(--brand)}
+.bs-t{margin:8px 0 0;font-size:.98rem;font-weight:700;line-height:1.65;color:var(--ink);word-break:auto-phrase}
+.ap{word-break:auto-phrase}
+.bs-count{margin:0;font-size:.85rem;color:var(--muted)}
+.art-meta .ev{margin-left:8px;font-family:"Noto Sans JP",sans-serif}
+
+@media(max-width:720px){
+  .nav-pre{display:none}
+  nav{gap:12px}
+  nav a.nav-sub{margin-left:0;padding-left:10px}
+  .bs-grid{grid-template-columns:minmax(0,1fr)}
+  .bs-legend{padding:16px 18px}
+  .bs-legend li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .bs-legend .ev{justify-self:start}
+}
